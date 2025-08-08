@@ -30,7 +30,7 @@ on:
 jobs:
   vmtest:
     name: pahole@${{ inputs.arch }}
-    runs-on: ${{ inputs.runs_on }}
+    runs-on: puzl-ubuntu-latest
     steps:
 
       - uses: actions/checkout@v4

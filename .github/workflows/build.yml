@@ -1,11 +1,6 @@
 name: dwarves-build
 
-on:
-  pull_request:
-  push:
-  schedule:
-    - cron:  '0 18 * * *'
-
+on: push
 concurrency:
   group: ci-build-${{ github.head_ref }}
   cancel-in-progress: true
@@ -13,7 +8,7 @@ concurrency:
 jobs:
 
   debian:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     name: Debian Build (${{ matrix.name }})
     strategy:
       fail-fast: false
